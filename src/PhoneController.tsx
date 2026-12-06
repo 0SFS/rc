@@ -122,6 +122,7 @@ export function PhoneController({ client, onPair, loadAttitude }: {
   const link = ended ? "OFFLINE" : !connected ? "PAIRING" : owner;
   // A host with no engine reading sends none; the throttle then keeps the whole column.
   const engine = status?.engine;
+  const showEngineWidget = engine != null && engine.widget !== "engine-tab";
   const paused = status?.paused === true;
   const flying = connected && status?.owner === "phone";
   const scan = ended && onPair ? () => setScanning(true) : undefined;
@@ -173,14 +174,14 @@ export function PhoneController({ client, onPair, loadAttitude }: {
           </span>
         </div>}
       </div>
-      <div className={`phone-yaw-throttle${engine ? " phone-yaw-throttle--engine" : ""}`} aria-label="Yaw, engine, camera and throttle">
+      <div className={`phone-yaw-throttle${showEngineWidget ? " phone-yaw-throttle--engine" : ""}`} aria-label={showEngineWidget ? "Yaw, engine, camera and throttle" : "Yaw, camera and throttle"}>
         {/* Rudder is a transient control by default: releasing it returns to
             centre, the way letting go of the desktop slider does. Settings →
             Yaw decides that, and how long the return takes. */}
         <PhoneYaw value={state.controls.rudder} actual={status?.actualControls?.rudder} disabled={locked} settings={yaw} press={sliders} onChange={rudder} />
         {/* The desktop HUD's engine widget, just above the throttle it answers to,
             notched into the camera pad's corner rather than widening the column. */}
-        {engine && <PhoneEngine engine={engine} paused={status?.paused ?? true} />}
+        {showEngineWidget && engine && <PhoneEngine engine={engine} paused={status?.paused ?? true} />}
         {/* The slot the desktop HUD gives its engine monitor, spent on the view:
             the phone's engine widget sits over the throttle instead. */}
         {/* The view switch sits over the pad's corner, not inside it: a switch

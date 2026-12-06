@@ -225,6 +225,14 @@ describe('phone controller screen', () => {
     expect(updatePower).not.toHaveBeenCalled()
   })
 
+  it('leaves the spool diagram off the phone when the flight keeps it on the Engine tab', () => {
+    mount({ engine: { phase: 'RUNNING', n1: 72.4, n2: 88.1, widget: 'engine-tab', state: 'running' } })
+    expect(container.querySelector('.phone-engine')).toBeNull()
+    expect(container.querySelector('.phone-yaw-throttle--engine')).toBeNull()
+    expect(container.querySelector('.phone-yaw-throttle')?.getAttribute('aria-label')).toBe('Yaw, camera and throttle')
+    expect(container.querySelector<HTMLElement>('.flight-hud__slider-control--throttle')?.dataset.engine).toBe('running')
+  })
+
   it('draws the desktop engine widget over the throttle, not engine chips in the grid', () => {
     mount({ engine: { phase: 'WINDMILLING', n1: 12.5, n2: 30, fuelFlowPph: 0 } })
     const engine = container.querySelector('.phone-yaw-throttle--engine > .phone-engine')!

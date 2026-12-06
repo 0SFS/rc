@@ -4,6 +4,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { FlightRecorderPropertyReader } from '@0sfs/logging/flightRecorder'
 import { createEngineMonitor } from '@0sfs/engines/engineMonitor'
+import { engineParameterDefaults } from '@0sfs/engines/settings'
 import { createEngineSpoolRenderer } from '@0sfs/engines/engineSpoolRenderer'
 import { ENGINE_PHASE_LABELS } from '@0sfs/engines/engineMonitorModel'
 import { toEngineStatus } from '../src/engineStatus'
@@ -60,6 +61,7 @@ describe('phone engine widget', () => {
     document.body.append(desktop)
     const rotorBlades = { outer: 20, inner: 40, outerEstimated: true, innerEstimated: true }
     const monitor = createEngineMonitor(desktop, { storage: null, refreshIntervalMs: 0,
+      parameters: engineParameterDefaults({ 'osfs.engineMonitor.showOn': 'fly-ui' }),
       definition: { kind: 'turbine', rotorBlades },
       afterburner: { accentColor: '#ff9450', getActive: () => true } })
     monitor.update(reader({

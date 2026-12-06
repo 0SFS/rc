@@ -125,7 +125,7 @@
   },
   "peerDependencies": {
     "@0sfs/aircraft": "0.1.0",
-    "@foss-earth/ui": "0.1.0",
+    "@g-ai/3d-ui": "0.1.0",
     "@0sfs/controls": "0.1.0",
     "@0sfs/engines": "0.1.0",
     "foss-earth": "0.1.0",
@@ -139,7 +139,7 @@
     "@0sfs/aircraft": {
       "optional": true
     },
-    "@foss-earth/ui": {
+    "@g-ai/3d-ui": {
       "optional": true
     },
     "@0sfs/controls": {
@@ -170,5 +170,8 @@
   "devDependencies": {
     "@0sfs/logging": "0.1.0",
     "vitest": "4.1.6"
+  },
+  "dependencies": {
+    "@g-ai/rc": "file:../../g-ai/rc"
   }
 }

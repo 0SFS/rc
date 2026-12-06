@@ -137,6 +137,17 @@ describe("phone protocol parsing", () => {
     }
   });
 
+  it("accepts where the spool diagram is shown and rejects any other place", () => {
+    for (const widget of [undefined, "fly-ui", "engine-tab"] as const) {
+      expect(isEngineStatus({ phase: "RUNNING", widget })).toBe(true);
+      expect(parseMessage({ ...envelope, type: "heartbeat", lease: 1,
+        status: { ...status, engine: { phase: "RUNNING", widget } } })).not.toBeNull();
+    }
+    for (const widget of [null, "hud", "fly ui", ""]) {
+      expect(isEngineStatus({ phase: "RUNNING", widget })).toBe(false);
+    }
+  });
+
   it("accepts an optional six-digit aircraft afterburner accent and rejects arbitrary colors", () => {
     for (const afterburnerColor of [undefined, "#ff9450", "#A0B1C2"]) {
       expect(isEngineStatus({ phase: "RUNNING", afterburnerColor })).toBe(true);

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { createBrowserDataPanel } from '@foss-earth/ui/browser'
+import { createBrowserDataPanel } from '@g-ai/3d-ui/browser'
 
 /** The controller uses full-screen sheets so maintenance never covers its controls. */
 export function PhoneBrowserData() {

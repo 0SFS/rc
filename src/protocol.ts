@@ -63,6 +63,12 @@ export interface EngineStatus {
   start?: number;
   /** Why a start cannot finish now, such as an empty tank. */
   blocked?: string;
+  /**
+   * Where the desktop draws the spool diagram. Absent on an older host, and
+   * the phone then keeps the diagram, as it did before this field. `engine-tab`
+   * leaves the diagram off this screen; the throttle still uses the rest.
+   */
+  widget?: "fly-ui" | "engine-tab";
 }
 export const ENGINE_RUN_STATES: readonly EngineRunState[] = ["running", "starting", "stopped"];
 
@@ -628,6 +634,7 @@ export function isEngineStatus(value: unknown): value is EngineStatus {
   if (value.start !== undefined && !(finite(value.start) && value.start >= 0 && value.start <= 1)) return false;
   // Shown on the phone as it comes: a short sentence, never markup.
   if (value.blocked !== undefined && !(typeof value.blocked === "string" && /^[A-Za-z0-9 ,.'-]{1,60}$/.test(value.blocked))) return false;
+  if (value.widget !== undefined && value.widget !== "fly-ui" && value.widget !== "engine-tab") return false;
   return (["n1", "n2", "rpm", "thrustLbf", "fuelFlowPph", "fuelFlowGph"] as const)
     .every(key => value[key] === undefined || finite(value[key]));
 }
