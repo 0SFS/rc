@@ -25,23 +25,46 @@ export function mountNativeControlPosition(input: HTMLInputElement, orientation:
   const set = (element: Element, name: string, value: string) => {
     if (element.getAttribute(name) !== value) element.setAttribute(name, value);
   };
+  let lastCommandPercent = Number.NaN;
+  let lastActualPercent: number | undefined = Number.NaN;
+  let lastDetail: string | undefined = undefined;
+  let lastVisible = false;
+  let lastPosition = "";
+  let lastText = "";
+  let hasUpdated = false;
   return {
     update(command: number, actual?: number, detail?: string): void {
       const known = actual !== undefined && Number.isFinite(actual);
       const commandPercent = Math.round(command * 100);
       const actualPercent = known ? Math.round(actual * 100) : undefined;
       const visible = known && actualPercent !== commandPercent;
-      if (marker.hidden === visible) marker.hidden = !visible;
+      if (hasUpdated && commandPercent === lastCommandPercent && actualPercent === lastActualPercent && detail === lastDetail) {
+        if (!visible) return;
+      }
+      hasUpdated = true;
+      lastCommandPercent = commandPercent;
+      lastActualPercent = actualPercent;
+      lastDetail = detail;
+      if (lastVisible !== visible) {
+        lastVisible = visible;
+        marker.hidden = !visible;
+      }
       if (visible) {
         const min = Number(input.min || 0);
         const max = Number(input.max || 100);
         const fraction = Math.max(0, Math.min(1, (actual! - min) / (max - min || 1)));
         const position = String(fraction);
-        if (wrapper.style.getPropertyValue("--control-actual") !== position) wrapper.style.setProperty("--control-actual", position);
+        if (lastPosition !== position) {
+          lastPosition = position;
+          wrapper.style.setProperty("--control-actual", position);
+        }
       }
       const text = `${commandPercent}% commanded${known ? `; ${actualPercent}% actual` : ""}${detail ? `, ${detail}` : ""}`;
-      set(input, "aria-valuetext", text);
-      set(input, "title", `${text}. Round handle: command. White I-beam: actual position.`);
+      if (lastText !== text) {
+        lastText = text;
+        set(input, "aria-valuetext", text);
+        set(input, "title", `${text}. Round handle: command. White I-beam: actual position.`);
+      }
     },
     destroy(): void {
       if (ownsMarker) marker.remove();
