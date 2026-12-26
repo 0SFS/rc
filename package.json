@@ -125,7 +125,7 @@
   },
   "peerDependencies": {
     "@0sfs/aircraft": "0.1.0",
-    "@g-ai/3d-ui": "0.1.0",
+    "@g-ai/tabs-ui": "0.1.0",
     "@0sfs/controls": "0.1.0",
     "@0sfs/engines": "0.1.0",
     "foss-earth": "0.1.0",
@@ -139,7 +139,7 @@
     "@0sfs/aircraft": {
       "optional": true
     },
-    "@g-ai/3d-ui": {
+    "@g-ai/tabs-ui": {
       "optional": true
     },
     "@0sfs/controls": {
